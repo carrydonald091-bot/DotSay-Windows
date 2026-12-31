@@ -1,0 +1,82 @@
+{
+  "name": "dotsay-windows",
+  "productName": "DotSay Windows",
+  "version": "0.1.0",
+  "description": "Windows voice-to-Poteto-prompt desktop tray app (ported from DotSay macOS with full poteto-distilled Mode A & Auto-Router parity)",
+  "main": "dist/src/main/index.js",
+  "author": "DotSay Contributors",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "compile": "tsc",
+    "start": "npm run compile && electron .",
+    "test": "npm run compile && node --test dist/test/*.test.js",
+    "build:win:zip": "npm run compile && electron-builder --win zip --x64 --publish never",
+    "build:win": "npm run compile && electron-builder --win nsis portable zip --x64 --publish never"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2"
+  },
+  "build": {
+    "appId": "com.dotsay.windows",
+    "productName": "DotSay-Windows",
+    "copyright": "Copyright © 2026 DotSay Contributors",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "src/renderer/**/*.html",
+      "src/renderer/**/*.css",
+      "resources/icon.png",
+      "resources/icon.ico",
+      "resources/tray.png",
+      "package.json",
+      "!dist/test/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/skills",
+        "to": "skills",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "resources/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "resources/tray.png",
+        "to": "tray.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
