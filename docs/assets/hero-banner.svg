@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="DotSay Windows — 按下快捷键说大白话，秒出土豆姐级专业编程提示词">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B101B" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0A0F1A" />
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="18%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="84%" cy="82%" r="48%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" fill-opacity="0.45" />
+    </pattern>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1200" height="420" rx="18" fill="url(#bg)" />
+  <rect width="1200" height="420" rx="18" fill="url(#dots)" />
+  <rect width="1200" height="420" rx="18" fill="url(#glowBlue)" />
+  <rect width="1200" height="420" rx="18" fill="url(#glowAmber)" />
+  <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="17.25" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Top Hairline Accent -->
+  <rect x="48" y="34" width="1104" height="2" rx="1" fill="url(#accentLine)" opacity="0.75" />
+
+  <!-- Left Column: Brand + Value Prop -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Status Pill -->
+    <rect x="48" y="56" width="276" height="28" rx="14" fill="#111C30" stroke="#1E3A5F" stroke-width="1" />
+    <circle cx="66" cy="70" r="4.5" fill="#10B981" />
+    <text x="80" y="74.5" font-size="12.5" font-weight="600" fill="#93C5FD" letter-spacing="0.4">WINDOWS 10/11 TRAY · POTETO MODE A</text>
+
+    <!-- Title -->
+    <text x="48" y="140" font-size="50" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">DotSay Windows</text>
+
+    <!-- Subtitle / Core Value Prop -->
+    <text x="48" y="186" font-size="22" font-weight="600" fill="#E2E8F0">按下快捷键说大白话，自动改写成</text>
+    <text x="48" y="218" font-size="22" font-weight="700" fill="#38BDF8">带基线、护栏与实证要求的编程提示词</text>
+
+    <!-- Concrete Sub-description -->
+    <text x="48" y="256" font-size="14.5" fill="#94A3B8">完整移植土豆姐（poteto-distilled）Mode A 切片与两级诚实自动路由，</text>
+    <text x="48" y="278" font-size="14.5" fill="#94A3B8">支持本地 Ollama / Whisper 免 Key 隐私运行，并自动 Ctrl+V 粘贴回当前编辑器。</text>
+
+    <!-- 3 Key Pills -->
+    <g transform="translate(48, 314)">
+      <rect x="0" y="0" width="166" height="36" rx="8" fill="#131D31" stroke="#263449" stroke-width="1" />
+      <text x="14" y="22.5" font-size="13" font-weight="600" fill="#E2E8F0">⌘ Alt+Space 触发</text>
+
+      <rect x="178" y="0" width="192" height="36" rx="8" fill="#131D31" stroke="#263449" stroke-width="1" />
+      <text x="192" y="22.5" font-size="13" font-weight="600" fill="#E2E8F0">⚡ 两级诚实自动路由</text>
+
+      <rect x="382" y="0" width="184" height="36" rx="8" fill="#131D31" stroke="#263449" stroke-width="1" />
+      <text x="396" y="22.5" font-size="13" font-weight="600" fill="#E2E8F0">🛡 剪贴板防丢保护</text>
+    </g>
+
+    <!-- Footer meta -->
+    <text x="48" y="384" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Electron 33 · TypeScript · MIT License · Ollama / Kimi / DeepSeek / Whisper</text>
+  </g>
+
+  <!-- Right Column: Live Conversion Card (Real Kimi K3.2 Flash Output) -->
+  <g transform="translate(658, 56)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="494" height="328" rx="14" fill="#0D1424" stroke="#1E293B" stroke-width="1.5" />
+
+    <!-- Card Header -->
+    <rect x="0" y="0" width="494" height="42" rx="14" fill="#111A2E" />
+    <rect x="0" y="28" width="494" height="14" fill="#111A2E" />
+    <line x1="0" y1="42" x2="494" y2="42" stroke="#1E293B" stroke-width="1" />
+    <circle cx="20" cy="21" r="4.5" fill="#EF4444" opacity="0.85" />
+    <circle cx="36" cy="21" r="4.5" fill="#F59E0B" opacity="0.85" />
+    <circle cx="52" cy="21" r="4.5" fill="#10B981" opacity="0.85" />
+    <text x="72" y="25.5" font-size="12.5" font-weight="600" fill="#CBD5E1">实测输出样本 · 自动路由命中</text>
+    <rect x="372" y="10" width="106" height="22" rx="11" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1" />
+    <text x="386" y="24.5" font-size="11.5" font-weight="700" fill="#DBEAFE">自动 → 100x</text>
+
+    <!-- Spoken Input Box -->
+    <text x="20" y="68" font-size="11.5" font-weight="700" fill="#64748B" letter-spacing="0.6">口语原话（Alt+Space 录音转写）</text>
+    <rect x="20" y="78" width="454" height="54" rx="8" fill="#111827" stroke="#1F2937" stroke-width="1" />
+    <text x="34" y="100" font-size="13.5" fill="#CBD5E1">“把这个项目的打包速度提到极致，</text>
+    <text x="34" y="120" font-size="13.5" fill="#CBD5E1">先测当前基线耗时，不准改坏任何既有测试”</text>
+
+    <!-- Arrow + Route Metadata -->
+    <line x1="247" y1="138" x2="247" y2="156" stroke="#3B82F6" stroke-width="1.5" />
+    <polygon points="242,154 252,154 247,161" fill="#3B82F6" />
+    <rect x="266" y="139" width="208" height="20" rx="6" fill="#0F2138" />
+    <text x="276" y="152.5" font-size="11" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">confidence=high · 3.56s · Kimi</text>
+
+    <!-- Structured Output Box -->
+    <text x="20" y="177" font-size="11.5" font-weight="700" fill="#F59E0B" letter-spacing="0.6">自动粘贴进 Cursor / Claude Code 的改写结果</text>
+    <rect x="20" y="187" width="454" height="122" rx="8" fill="#0B1325" stroke="#2563EB" stroke-opacity="0.55" stroke-width="1.2" />
+    <text x="34" y="210" font-size="12.8" fill="#F8FAFC">把本项目的打包速度做到极致。先测量并记录当前打包基</text>
+    <text x="34" y="230" font-size="12.8" fill="#F8FAFC">线耗时，再基于 profiling 找出真实瓶颈并优化；既有测</text>
+    <text x="34" y="250" font-size="12.8" fill="#F8FAFC">试只读，禁止删除、修改或跳过。用同一环境做至少 5</text>
+    <text x="34" y="270" font-size="12.8" fill="#F8FAFC">轮交替 A/B 测试，给出前后耗时中位数、加速比与真实</text>
+    <text x="34" y="290" font-size="12.8" fill="#93C5FD">命令输出；达不到则如实报告瓶颈上限，严禁虚报完成。</text>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 250" width="1160" height="250" role="img" aria-label="DotSay Windows 4 步闭环架构：全局热键录音、Whisper 转写、土豆姐两级路由改写、Win32 智能防丢粘贴">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0B1120" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+  </defs>
+
+  <rect width="1160" height="250" rx="16" fill="#090E1A" stroke="#1E293B" stroke-width="1.5" />
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Step 1 -->
+    <g transform="translate(26, 28)">
+      <rect width="248" height="194" rx="12" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.2" />
+      <rect x="16" y="16" width="54" height="22" rx="6" fill="#172554" />
+      <text x="26" y="31" font-size="11.5" font-weight="700" fill="#60A5FA">STEP 1</text>
+      <text x="16" y="64" font-size="17" font-weight="700" fill="#F8FAFC">双全局快捷键录音</text>
+      <text x="16" y="92" font-size="12.5" fill="#94A3B8">• Alt+Space：转写 + 改写</text>
+      <text x="16" y="114" font-size="12.5" fill="#94A3B8">• Alt+Shift+Space：纯原文</text>
+      <text x="16" y="136" font-size="12.5" fill="#94A3B8">• 16kHz 单声道 PCM16 WAV</text>
+      <text x="16" y="158" font-size="12.5" fill="#94A3B8">• 同步捕获当前前台进程名</text>
+      <text x="16" y="180" font-size="11.5" fill="#38BDF8">零 C++ 编译依赖 · 不抢焦点</text>
+    </g>
+
+    <!-- Connector 1->2 -->
+    <line x1="280" y1="125" x2="310" y2="125" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Step 2 -->
+    <g transform="translate(316, 28)">
+      <rect width="248" height="194" rx="12" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.2" />
+      <rect x="16" y="16" width="54" height="22" rx="6" fill="#172554" />
+      <text x="26" y="31" font-size="11.5" font-weight="700" fill="#60A5FA">STEP 2</text>
+      <text x="16" y="64" font-size="17" font-weight="700" fill="#F8FAFC">本地/云端 ASR 转写</text>
+      <text x="16" y="92" font-size="12.5" fill="#94A3B8">• 本地 Whisper HTTP Server</text>
+      <text x="16" y="114" font-size="12.5" fill="#94A3B8">• 本地 whisper-cli.exe CLI</text>
+      <text x="16" y="136" font-size="12.5" fill="#94A3B8">• 云端 OpenAI 兼容接口</text>
+      <text x="16" y="158" font-size="12.5" fill="#94A3B8">• 多配置按序自动 Failover</text>
+      <text x="16" y="180" font-size="11.5" fill="#10B981">声音可完全不出本机</text>
+    </g>
+
+    <!-- Connector 2->3 -->
+    <line x1="570" y1="125" x2="600" y2="125" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Step 3 -->
+    <g transform="translate(606, 28)">
+      <rect width="248" height="194" rx="12" fill="url(#cardBg)" stroke="#2563EB" stroke-opacity="0.7" stroke-width="1.4" />
+      <rect x="16" y="16" width="54" height="22" rx="6" fill="#1E3A8A" />
+      <text x="26" y="31" font-size="11.5" font-weight="700" fill="#93C5FD">STEP 3</text>
+      <text x="16" y="64" font-size="17" font-weight="700" fill="#F8FAFC">两级诚实路由 + 改写</text>
+      <text x="16" y="92" font-size="12.5" fill="#CBD5E1">• Stage 1：空/噪声与聊天软件拦截</text>
+      <text x="16" y="114" font-size="12.5" fill="#CBD5E1">• Stage 2：单次联合路由与改写</text>
+      <text x="16" y="136" font-size="12.5" fill="#CBD5E1">• Mode A 严格切片（9,792 字符）</text>
+      <text x="16" y="158" font-size="12.5" fill="#CBD5E1">• Ollama 免 Key / Kimi / DeepSeek</text>
+      <text x="16" y="180" font-size="11.5" fill="#F59E0B">低置信明说提醒 · 绝不静默装懂</text>
+    </g>
+
+    <!-- Connector 3->4 -->
+    <line x1="860" y1="125" x2="890" y2="125" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Step 4 -->
+    <g transform="translate(896, 28)">
+      <rect width="238" height="194" rx="12" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.2" />
+      <rect x="16" y="16" width="54" height="22" rx="6" fill="#172554" />
+      <text x="26" y="31" font-size="11.5" font-weight="700" fill="#60A5FA">STEP 4</text>
+      <text x="16" y="64" font-size="17" font-weight="700" fill="#F8FAFC">Win32 智能防丢粘贴</text>
+      <text x="16" y="92" font-size="12.5" fill="#94A3B8">• 模拟 Ctrl+V 落回光标处</text>
+      <text x="16" y="114" font-size="12.5" fill="#94A3B8">• 80–1200ms 延迟恢复剪贴板</text>
+      <text x="16" y="136" font-size="12.5" fill="#94A3B8">• 终端多行防误执行清洗</text>
+      <text x="16" y="158" font-size="12.5" fill="#94A3B8">• 底部悬浮 HUD 反馈命中模式</text>
+      <text x="16" y="180" font-size="11.5" fill="#38BDF8">粘贴完直接按 Enter 发送</text>
+    </g>
+  </g>
+</svg>
