@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>DotSay Windows · 土豆姐语音提示词工具</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-title">DotSay Windows</div>
+          <div class="brand-sub" id="platformBadge">加载中…</div>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="poteto">土豆姐与模型</button>
+        <button class="tab" data-tab="triggers">快捷键与粘贴</button>
+        <button class="tab" data-tab="history">历史对比</button>
+        <button class="tab" data-tab="diagnostics">诊断日志</button>
+      </nav>
+      <div class="topbar-actions">
+        <button id="btnRecordQuick" class="btn btn-primary">按此试录</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Tab 1: Poteto & Models -->
+      <section class="panel active" id="tab-poteto">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>土豆姐提示词改写（poteto-distilled · Mode A）</h2>
+              <p class="muted" id="skillStatusText">Skill 状态加载中…</p>
+            </div>
+            <div class="btn-row">
+              <button id="btnReloadSkill" class="btn btn-ghost">重载 Skill</button>
+              <button id="btnOpenSkillDir" class="btn btn-ghost">打开热更新目录</button>
+              <button id="btnTogglePreview" class="btn btn-ghost">预览 Prompt</button>
+            </div>
+          </div>
+
+          <div class="mode-grid" id="modeGrid"></div>
+
+          <div class="form-grid two-col" style="margin-top: 14px;">
+            <label class="field">
+              <span>改写温度（先保真再扩写：<strong id="tempValue">0.25</strong>）</span>
+              <input id="inputTemp" type="range" min="0.10" max="0.60" step="0.05" value="0.25" />
+            </label>
+            <label class="field">
+              <span>输出上限（max_tokens）</span>
+              <select id="selectMaxTokens">
+                <option value="1024">1024</option>
+                <option value="1536">1536（推荐）</option>
+                <option value="2048">2048</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>智能自动 · 低置信处理策略</span>
+              <select id="selectLowConfPolicy">
+                <option value="reframeWithWarning">明确提示低置信并按推荐模式输出（推荐）</option>
+                <option value="keepRawTranscript">保守保留原文并提示意图不明确</option>
+              </select>
+            </label>
+            <label class="field checkbox-field">
+              <input id="chkAutoSwitchChat" type="checkbox" checked />
+              <span>微信 / QQ / 飞书 / 钉钉 / 记事本等聊天软件自动切回「日常纠错」</span>
+            </label>
+          </div>
+
+          <label class="field" style="margin-top: 10px;">
+            <span>个人工程术语纠偏表（逗号分隔，防语音同音错听）</span>
+            <input id="inputGlossary" type="text" placeholder="DotSay, poteto-distilled, Cursor, Claude Code..." />
+          </label>
+
+          <pre id="promptPreviewBox" class="preview-box hidden"></pre>
+
+          <div class="divider"></div>
+
+          <div class="live-test-box">
+            <div class="live-test-head">
+              <strong>现场试改（验证当前模式 / 自动路由与 Kimi / Ollama 连通性）</strong>
+              <span id="liveTestStatus" class="status-pill"></span>
+            </div>
+            <div class="live-test-row">
+              <input id="inputSampleDraft" type="text" value="把这个构建速度提速到极致，先测基线数据，绝对不准改坏现有测试" />
+              <button id="btnRunLiveTest" class="btn btn-primary">试改一句</button>
+            </div>
+            <textarea id="outputSampleResult" class="result-area" rows="4" readonly placeholder="点击「试改一句」查看实时路由命中与改写正文…"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>AI 处理模型（支持 Ollama / LM Studio 免 Key 与 Kimi / 百炼 / DeepSeek）</h2>
+              <p class="muted">按从上到下优先级自动 Failover；外网强制 HTTPS，本机 127.0.0.1 / localhost 允许 HTTP。</p>
+            </div>
+            <div class="btn-row">
+              <select id="selectAddLLMPreset" class="compact-select"></select>
+              <button id="btnAddLLM" class="btn btn-ghost">+ 添加 LLM</button>
+            </div>
+          </div>
+          <div id="llmList" class="profile-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>语音识别（ASR · 本地 Whisper Server / whisper-cli.exe / 云端兼容）</h2>
+              <p class="muted">Windows 原生 WASAPI 录音编码为 16kHz 单声道 WAV，声音可完全不出本机。</p>
+            </div>
+            <div class="btn-row">
+              <button id="btnAddASR" class="btn btn-ghost">+ 添加 ASR</button>
+            </div>
+          </div>
+          <div id="asrList" class="profile-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Triggers & Paste -->
+      <section class="panel" id="tab-triggers">
+        <div class="card">
+          <h2>双快捷键触发（Windows 全局热键）</h2>
+          <div class="form-grid two-col">
+            <label class="field">
+              <span>主快捷键（转写 + 当前改写模式）</span>
+              <input id="inputPrimaryHotkey" type="text" placeholder="Alt+Space" />
+            </label>
+            <label class="field">
+              <span>纯原文快捷键（仅转写、跳过改写）</span>
+              <input id="inputRawHotkey" type="text" placeholder="Alt+Shift+Space" />
+            </label>
+          </div>
+          <p class="muted" style="margin-top: 8px;">支持 Electron 加速键语法（如 <code>Alt+Space</code>、<code>Ctrl+Shift+D</code>、<code>F8</code>）；按一次开始录音，再按一次结束并自动粘贴。</p>
+        </div>
+
+        <div class="card">
+          <h2>Windows 自动粘贴与剪贴板防丢保护</h2>
+          <div class="form-grid two-col">
+            <label class="field">
+              <span>粘贴后恢复剪贴板延迟：<strong id="delayValue">250ms</strong></span>
+              <input id="inputPasteDelay" type="range" min="80" max="1200" step="20" value="250" />
+            </label>
+            <label class="field">
+              <span>终端（Windows Terminal / PowerShell / CMD）多行处理</span>
+              <select id="selectTerminalMode">
+                <option value="preserveInPotetoMode">土豆姐模式保留换行（日常拍平）</option>
+                <option value="flatten">始终拍平为单行（防终端误执行）</option>
+                <option value="copyOnlyInTerminal">终端内仅复制到剪贴板</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-grid two-col" style="margin-top: 10px;">
+            <label class="field checkbox-field">
+              <input id="chkShowElapsed" type="checkbox" checked />
+              <span>完成后悬浮胶囊显示耗时</span>
+            </label>
+            <label class="field checkbox-field">
+              <input id="chkLaunchAtLogin" type="checkbox" />
+              <span>开机自启动（Windows 登录项）</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: History -->
+      <section class="panel" id="tab-history">
+        <div class="card">
+          <div class="card-header">
+            <input id="inputHistorySearch" type="search" placeholder="按正文、原文、模式或应用名搜索历史记录…" style="flex: 1; max-width: 420px;" />
+            <div class="btn-row">
+              <button id="btnRewriteLast" class="btn btn-ghost">用当前模式重改上次</button>
+              <button id="btnClearHistory" class="btn btn-danger">清空历史</button>
+            </div>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Diagnostics -->
+      <section class="panel" id="tab-diagnostics">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>运行诊断日志（仅记录流程元数据，绝不记录密钥或正文）</h2>
+              <p class="muted">最多保留最近 500 条事件，便于排查自动路由置信度、热键与粘贴状态。</p>
+            </div>
+            <button id="btnClearDiagnostics" class="btn btn-danger">清空日志</button>
+          </div>
+          <pre id="diagnosticsBox" class="preview-box"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../dist/src/renderer/app.js"></script>
+</body>
+</html>
